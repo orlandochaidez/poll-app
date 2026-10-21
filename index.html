@@ -28,11 +28,29 @@ try { order = JSON.parse(localStorage.getItem('pollOrder')||'[]'); idx = parseIn
 if (!Array.isArray(order) || order.length!==POLLS.length) { order = POLLS.map((_,i)=>i); for (let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; } idx=0; save(); }
 if (idx>=order.length) { idx=0; }
 function save(){ try{ localStorage.setItem('pollOrder',JSON.stringify(order)); localStorage.setItem('pollIdx',String(idx)); }catch(e){} }
+const SUPABASE_URL = 'https://qewxxfmdkichcmhyxqjo.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_-siKrI5IZ3TjXC_TWcRbDw_9cbY6NaB';
+function deviceId(){
+  try {
+    let d = localStorage.getItem('pollDeviceId');
+    if (!d) { d = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+'-'+Math.random()); localStorage.setItem('pollDeviceId', d); }
+    return d;
+  } catch(e) { return null; }
+}
 function recordVote(poll, choice){
   try {
     const votes = JSON.parse(localStorage.getItem('pollVotes')||'{}');
     votes[poll.id]=choice;
     localStorage.setItem('pollVotes',JSON.stringify(votes));
+  } catch(e){}
+  // Save everyone's vote centrally in Supabase (fire-and-forget, never slows the tap)
+  try {
+    fetch(SUPABASE_URL + '/rest/v1/votes', {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ poll_id: poll.id, question: poll.question, choice: choice, device_id: deviceId() })
+    }).catch(function(){});
   } catch(e){}
 }
 function render(){
