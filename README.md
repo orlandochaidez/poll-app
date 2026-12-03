@@ -1,6 +1,6 @@
-# Poll App
+# Questions
 
-Endless polls — like scrolling, but voting.
+Endless questions — like scrolling, but voting.
 
 One question at a time, pill-shaped choices, off-white and clean.
 Tap a choice and it rolls straight to the next poll. 408 polls across 14 categories — tap the menu (top-left) to pick a category to scroll, or vote through them all.

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Polls</title>
-<meta name="description" content="Endless polls. Like scrolling, but voting.">
+<title>Questions</title>
+<meta name="description" content="Endless questions. Like scrolling, but voting.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF8F3">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2b2b2e">
 <style>
@@ -46,7 +46,7 @@
 </style>
 </head>
 <body>
-<header class="topbar"><button id="menuBtn" aria-label="Categories">&#9776;</button><span id="curCat">All Polls</span><span class="topspacer"></span><div class="lang-toggle" role="group" aria-label="Language"><button id="langEn" class="lang-btn">EN</button><button id="langEs" class="lang-btn">ES</button></div></header>
+<header class="topbar"><button id="menuBtn" aria-label="Categories">&#9776;</button><span id="curCat">All Questions</span><span class="topspacer"></span><div class="lang-toggle" role="group" aria-label="Language"><button id="langEn" class="lang-btn">EN</button><button id="langEs" class="lang-btn">ES</button></div></header>
 <div id="backdrop"></div>
 <nav id="drawer" aria-label="Categories"><div class="drawer-title" id="drawerTitle">Categories</div><div id="catList"></div></nav>
 <main id="app"></main>
@@ -102,8 +102,9 @@ function render(){
   const tp=tPoll(poll);
   app.innerHTML='';
   const wrap=document.createElement('div'); wrap.className='fade';
-  document.getElementById('curCat').textContent = category==='All' ? (lang==='es'?'Todas':'All Polls') : catName(category);
+  document.getElementById('curCat').textContent = category==='All' ? (lang==='es'?'Todas las preguntas':'All Questions') : catName(category);
   document.getElementById('drawerTitle').textContent = lang==='es' ? 'Categorías' : 'Categories';
+  document.title = lang==='es' ? 'Preguntas' : 'Questions';
   document.getElementById('langEn').classList.toggle('active', lang==='en');
   document.getElementById('langEs').classList.toggle('active', lang==='es');
   const lab=document.createElement('div'); lab.className='cat-label'; lab.textContent = (category==='All' ? catName(poll.category) : catName(category)) + ' \u00b7 ' + (idx+1) + ' of ' + order.length; wrap.appendChild(lab);
@@ -121,7 +122,7 @@ function buildDrawer(){
   const all=[['All',POLLS.length],...CATEGORIES.map(c=>[c,POLLS.filter(p=>p.category===c).length])];
   all.forEach(([name,n])=>{
     const b=document.createElement('button'); b.className='cat-item'+(name===category?' active':'');
-    const s=document.createElement('span'); s.textContent = name==='All' ? (lang==='es'?'Todas':'All Polls') : catName(name); b.appendChild(s);
+    const s=document.createElement('span'); s.textContent = name==='All' ? (lang==='es'?'Todas las preguntas':'All Questions') : catName(name); b.appendChild(s);
     const nEl=document.createElement('span'); nEl.className='n'; nEl.textContent=n; b.appendChild(nEl);
     b.onclick=()=>{ category=name; resetOrder(); buildDrawer(); closeDrawer(); render(); };
     list.appendChild(b);
